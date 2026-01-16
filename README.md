@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Guest Journey Dashboard
+
+An AI-powered guest experience management dashboard for hospitality. Track guest interactions, visualize their journey timeline, and leverage AI insights to improve service delivery.
+
+## Features
+
+- **Guest Management** - Track guest profiles, bookings, and satisfaction scores
+- **Journey Timeline** - Visual timeline of all guest touchpoints (booking, check-in, requests, complaints, etc.)
+- **AI Conversation Assistant** - Generate context-aware response suggestions using Claude and OpenAI
+- **Smart Alerts** - AI-driven priority alerts for situations requiring attention
+- **Recommendations** - Predictive insights for upsell opportunities and service recovery
+- **Multi-channel Support** - Track interactions across WhatsApp, email, phone, in-person, and more
+
+## Tech Stack
+
+- **Framework**: Next.js 15 with App Router
+- **Language**: TypeScript
+- **Database**: PostgreSQL with Prisma ORM
+- **AI**: OpenAI GPT-4o + Anthropic Claude
+- **Styling**: Tailwind CSS v4
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL database (Neon recommended)
+- OpenAI and/or Anthropic API keys (optional, for AI features)
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment Variables
+
+Create a `.env` file:
+
+```env
+DATABASE_URL="postgresql://user:pass@host/db?sslmode=require"
+OPENAI_API_KEY="your-openai-api-key"       # Optional
+ANTHROPIC_API_KEY="your-anthropic-api-key" # Optional
+NODE_ENV="development"
+```
+
+### Database Setup
+
+```bash
+npx prisma generate
+npx prisma db push
+npm run db:seed  # Optional: seed with sample data
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── api/          # API routes (guests, timeline, insights, AI)
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── ai/           # AI-powered components (alerts, recommendations, assistant)
+│   ├── dashboard/    # Dashboard views and panels
+│   ├── layout/       # Layout components
+│   └── ui/           # Reusable UI components
+├── lib/
+│   ├── ai/           # OpenAI and Claude integrations
+│   ├── db.ts         # Prisma client
+│   └── utils.ts
+├── types/            # TypeScript definitions
+└── prisma/
+    └── schema.prisma # Database schema
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Build for production |
+| `npm run lint` | Run ESLint |
+| `npm run db:push` | Push schema to database |
+| `npm run db:seed` | Seed database with sample data |
+| `npm run db:reset` | Reset and reseed database |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
